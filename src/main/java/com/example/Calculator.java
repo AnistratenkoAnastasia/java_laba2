@@ -30,24 +30,19 @@ public class Calculator {
                 number = "";
 
                 switch (c) {
-                case '(':
-                    ops.push(c);
-                    break;
-                case ')':
+                case '(' -> ops.push(c);
+                case ')' -> {
                     while (!ops.isEmpty() && ops.peek() != '(') {
-                    char op = ops.peek();
-                    ops.pop();
-                    applyOp(values, op);
+                        char op = ops.peek();
+                        ops.pop();
+                        applyOp(values, op);
                     }
 
                     if (ops.isEmpty())
                         throw new IllegalArgumentException("Ошибка: нет открывающей скобки");
                     ops.pop();
-                    break;
-                case '+':
-                case '-':
-                case '*':
-                case '/':
+                    }
+                case '+', '-', '*', '/' -> {
                     if (c == '-' && (i == 0 || expression.charAt(i - 1) == '(')) {
                         number = "-";
                         continue;
@@ -59,9 +54,8 @@ public class Calculator {
                         applyOp(values, op);
                     }
                     ops.push(c);
-                    break;
-                default:
-                    throw new IllegalArgumentException("Ошибка: недопустимый символ '" + c + "'");
+                    }
+                default -> throw new IllegalArgumentException("Ошибка: недопустимый символ '" + c + "'");
                 }
             }
         }
@@ -110,16 +104,15 @@ public class Calculator {
         values.pop();
 
         switch (op) {
-            case '+': values.push(a + b); break;
-            case '-': values.push(a - b); break;
-            case '*': values.push(a * b); break;
-            case '/':
+            case '+' -> values.push(a + b);
+            case '-' -> values.push(a - b);
+            case '*' -> values.push(a * b);
+            case '/' -> {
                 if (b == 0)
                     throw new IllegalArgumentException("Ошибка: деление на ноль");
                 values.push(a / b);
-                break;
-            default:
-                throw new IllegalArgumentException("Ошибка: неизвестный оператор");
+            }
+            default -> throw new IllegalArgumentException("Ошибка: неизвестный оператор");
         }
     }
 }
