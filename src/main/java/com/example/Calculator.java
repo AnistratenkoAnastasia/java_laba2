@@ -1,7 +1,22 @@
 package com.example;
 
+/**
+ * Калькулятор для вычисления арифметических выражений в строковом формате.
+ * <p>
+ * Поддерживает операции {@code +}, {@code -}, {@code *}, {@code /}, скобки и унарный минус.
+ * Все пробелы игнорируются. При ошибках ввода выбрасывает {@code IllegalArgumentException}.
+ * </p>
+ */
 public class Calculator {
 
+    /**
+     * Вычисляет значение математического выражения.
+     *
+     * @param expression строка с выражением
+     * @return результат вычисления
+     * @throws IllegalArgumentException если выражение пустое, содержит недопустимые символы,
+     *         нарушены скобки или происходит деление на ноль
+     */
     public double execute(String expression) {
         if (expression == null || expression.trim().isEmpty()) {
             throw new IllegalArgumentException("Ошибка: пустое выражение");
@@ -16,9 +31,16 @@ public class Calculator {
         }
     }
 
+    /**
+     * Основной метод разбора и вычисления выражения.
+     * Использует два стека: для значений и операторов.
+     *
+     * @param expression выражение без пробелов
+     * @return вычисленное значение
+     */
     private double evaluate(String expression) {
-        Stack<Double> values = new Stack<>();
-        Stack<Character> ops = new Stack<>();
+        java.util.Stack<Double> values = new java.util.Stack<>();
+        java.util.Stack<Character> ops = new java.util.Stack<>();
 
         String number = "";
         for (int i = 0; i < expression.length(); i++) {
@@ -78,7 +100,14 @@ public class Calculator {
         return result;
     }
 
-    private void pushNumberIfNotEmpty(Stack<Double> values, String number) {
+    /**
+     * Преобразует строку в число и добавляет в стек, если строка не пустая.
+     *
+     * @param values стек значений
+     * @param number строковое представление числа
+     * @throws IllegalArgumentException если строка равна {@code "."} или {@code "-"}
+     */
+    private void pushNumberIfNotEmpty(java.util.Stack<Double> values, String number) {
         if (!number.isEmpty()) {
             if (number.equals(".") || number.equals("-"))
                 throw new IllegalArgumentException("Ошибка: некорректное число");
@@ -86,13 +115,27 @@ public class Calculator {
         }
     }
 
+    /**
+     * Возвращает приоритет оператора.
+     * {@code +} и {@code -} — 1, {@code *} и {@code /} — 2, остальное — 0.
+     *
+     * @param op символ оператора
+     * @return числовой приоритет
+     */
     private int precedence(char op) {
         if (op == '+' || op == '-') return 1;
         if (op == '*' || op == '/') return 2;
         return 0;
     }
 
-    private void applyOp(Stack<Double> values, char op) {
+    /**
+     * Извлекает два операнда из стека, применяет оператор и помещает результат обратно.
+     *
+     * @param values стек значений
+     * @param op оператор
+     * @throws IllegalArgumentException если операндов недостаточно или оператор неизвестен
+     */
+    private void applyOp(java.util.Stack<Double> values, char op) {
         if (values.isEmpty())
             throw new IllegalArgumentException("Ошибка: недостаточно операндов");
         double b = values.peek(); 
